@@ -1,0 +1,125 @@
+# INAI — Full Folder Analysis Report
+
+INAI is a premium, AI-powered business card intelligence platform that captures business card images, extracts structured information using OCR and a Large Large Model (LLM), enriches details using web search and LinkedIn scraping, and provides lightweight CRM features (Deals Kanban, Events/Attendee Check-ins, Tasks, and Bulk Campaigns).
+
+---
+
+## 1. Project Directory Structure
+
+```
+INAI Workspace Root
+├── .claude/                      # Local agent configs & templates
+├── backend/                      # FastAPI Python Backend
+│   ├── app/                      # Application Source Code
+│   │   ├── api/routes/           # FastAPI HTTP endpoints (Auth, Contacts, Deals, Events, Campaigns, etc.)
+│   │   ├── core/                 # App configuration (config.py), database connections, and middleware
+│   │   ├── models/               # SQLAlchemy ORM Database schemas (User, Contact, Label, Deal, Event, etc.)
+│   │   ├── schemas/              # Pydantic schemas for request validation & response serialization
+│   │   ├── services/             # Core business engines (AI scan processing, SerpAPI scraper, Email dispatch)
+│   │   └── workers/              # Celery task queue configurations and asynchronous tasks
+│   ├── alembic/                  # Database migration tracking files
+│   ├── Dockerfile                # Docker build blueprint for API & Celery worker containers
+│   └── requirements.txt          # Python requirements (FastAPI, SQLAlchemy, Celery, OpenCV, etc.)
+├── mobile/                       # Expo React Native App (TypeScript)
+│   ├── app/                      # Expo Router structure (auth screens, tabs, contacts detail, scanner views)
+│   ├── assets/                   # App logos, fonts, and splash screens
+│   ├── plugins/                  # Custom Expo config plugins
+│   ├── src/                      # TypeScript modules (Hooks, API Client, Zustand Stores, Theme configurations)
+│   └── tsconfig.json / package.json
+├── docker-compose.yml            # Deployment blueprint mapping postgres, redis, api, and worker services
+├── plan.md                       # Comprehensive Product Requirements Document (PRD) and Architecture Blueprint
+├── inai-latest.apk               # Native Android build artifact hosted on the remote server
+└── [Helper Scripts]              # 30+ automation scripts for remote server control, status polling, and updates
+```
+
+---
+
+## 2. High-Level System Architecture
+
+The workflow runs on an **offline-first local client + containerized server** architecture. Below is a diagram of the full data flow:
+
+```mermaid
+graph TD
+    %% Client Tier
+    subgraph Client [Expo Mobile Client]
+        App[React Native UI] <--> Store[(Local Store: SQLite/MMKV)]
+        App -- Upload Image --> Nginx[Nginx Reverse Proxy]
+    end
+
+    %% Web Tier
+    subgraph Server [Remote Hosting Server: 103.118.158.92]
+        Nginx -- Port 80/v1 --> API[FastAPI Application]
+        Nginx -- Port 80/downloads --> APK[Static APK hosting /var/www/html/downloads]
+        API <--> DB[(PostgreSQL Database)]
+        API <--> Cache[(Redis Queue & Cache)]
+        Worker[Celery Background Worker] <--> Cache
+        Worker <--> DB
+    end
+
+    %% Intelligence Tier
+    subgraph AI [AI & Scrape Pipeline]
+        Worker -- 1. Run OCR -- OCR[PaddleOCR & cv2 QR Engine]
+        Worker -- 2. Run LLM -- OpenRouter[OpenRouter: Gemini 2.0 Flash]
+        Worker -- 3. Enrich Contact -- Enrichment[Enrichment Engine: SerpAPI + LinkedIn Scraper]
+    end
+```
+
+---
+
+## 3. Database Schema Overview
+
+The database contains 8 key models mapped using SQLAlchemy ORM (all tables are linked by foreign keys and partitioned by `user_id` to enforce multitenancy):
+
+| Model Name | Description | Key Fields |
+|:---|:---|:---|
+| **User** | System account details for authentication. | `id` (UUID), `email` (Unique), `password_hash`, `name`, `push_token` |
+| **Contact** | Structured data extracted from scanned business cards. | `id`, `name`, `email`, `phone`, `company`, `job_title`, `website`, `linkedin`, `address`, `department`, `raw_text`, `extraction_confidence`, `notes` |
+| **Enriched Fields** | Background intelligence appended to Contact. | `bio`, `twitter`, `company_description`, `company_industry`, `company_size`, `company_founded`, `company_headquarters`, `key_facts` (JSON), `enrichment_status` |
+| **Label** | Custom tag management for categorizing contacts. | `id`, `name`, `colour` (default Gold `#D4AF37`) |
+| **Deal** | Sales / investment pipeline tracking. | `id`, `company_name`, `founder_name`, `stage` (intro, meeting, diligence, term_sheet, closed, passed), `ask_amount`, `notes` |
+| **Event** | Events organized by users for checking in attendees. | `id`, `name`, `code` (Auto-generated), `venue`, `event_date`, `checked_in_count` |
+| **EventAttendee** | Checked-in attendees at events. | `id`, `event_id`, `contact_id`, `name`, `email`, `company`, `checked_in_at` |
+| **Campaign** | Bulk email campaigns dispatched to specific label groups. | `id`, `label_id`, `type` ('email'/'csv'), `subject`, `body`, `recipient_count`, `status` |
+| **Task** | To-dos associated with contacts or sales deals. | `id`, `contact_id`, `deal_id`, `title`, `notes`, `due_date`, `status` ('pending'/'done') |
+
+---
+
+## 4. Double-Sided AI & Scrape Pipeline
+
+### 4.1 Card Scanning & OCR Extraction
+1. **Client Capture:** The mobile app captures the business card, downscales/compresses it to `800px` JPEG to save bandwidth, and posts it to `/scan`.
+2. **Subprocess Queue:** The API returns `202 Accepted` with a `job_id` and starts a background Celery task.
+3. **PaddleOCR / OpenCV:** The background task tries to locate text lines and QR codes. If the text extraction confidence is low, it runs image preprocessing (binarization, median blur, deskewing) and retries OCR.
+4. **Structured JSON Parsing:** The raw text block is sent to OpenRouter running **Gemini 2.0 Flash** with a strict system prompt. The model returns normalized parameters (e.g. converting phone numbers to E.164, extracting LinkedIn handles, guessing departments, suggesting labels).
+
+### 4.2 Background Intelligence Enrichment
+Once the scan finishes, a nested task `enrich_contact_task` runs:
+- **Web Intelligence (SerpAPI):** Queries search terms like `"[Name] [Company]"`, `"[Company] company overview"`, and `"[Name] interview OR press release"`.
+- **LinkedIn Extraction:** Locates LinkedIn handles from Google search results, bypasses scrapers blocks using custom Web-Agents (like `Googlebot` or `Twitterbot` request headers) to fetch public bio properties.
+- **Synthesis:** Sends the compiled raw search snippet content to **Gemini 2.5 Flash** to synthesize a cohesive professional summary, company profile, and core key facts.
+- **Push Notification:** Invokes Expo Push services to notify the user: `"[Name] is ready with AI insights"`.
+
+---
+
+## 5. Operations & Script Reference
+
+The workspace contains 30+ automation scripts, making deployment, maintenance, and diagnostics simple. Here is a breakdown:
+
+| Script Group | Key Scripts | Purpose |
+|:---|:---|:---|
+| **System Diagnostics** | [status_check.py](file:///c:/Users/acer/Downloads/apps/inai/status_check.py)<br>[diagnose.py](file:///c:/Users/acer/Downloads/apps/inai/diagnose.py)<br>[get_logs.py](file:///c:/Users/acer/Downloads/apps/inai/get_logs.py)<br>[check_compose.py](file:///c:/Users/acer/Downloads/apps/inai/check_compose.py) | Remotely audits container state, active image IDs, ports, database tables, cv2 loading library status, and fetches raw logs of the API and Celery worker. |
+| **Server Provisioning** | [setup_server.py](file:///c:/Users/acer/Downloads/apps/inai/setup_server.py) | Automated setup of a bare Ubuntu server. Installs Docker/Nginx, registers UFW rules, mounts volumes, configures default site proxy headers, and deploys the backend files. |
+| **Deployments & Fixes** | [deploy_phase2.py](file:///c:/Users/acer/Downloads/apps/inai/deploy_phase2.py)<br>[deploy_option_a.py](file:///c:/Users/acer/Downloads/apps/inai/deploy_option_a.py)<br>[rebuild_api.py](file:///c:/Users/acer/Downloads/apps/inai/rebuild_api.py)<br>[fix_libgl.py](file:///c:/Users/acer/Downloads/apps/inai/fix_libgl.py)<br>[fix_bcrypt.py](file:///c:/Users/acer/Downloads/apps/inai/fix_bcrypt.py) | Automates uploading code edits to the remote host. Resolves specific runtime environment issues (e.g. installing `libgl1-mesa-glx` so OpenCV doesn't crash inside Docker, compiling `bcrypt` dependencies). |
+| **Mobile & APKs** | [poll_and_upload.py](file:///c:/Users/acer/Downloads/apps/inai/poll_and_upload.py)<br>[upload_apk_now.py](file:///c:/Users/acer/Downloads/apps/inai/upload_apk_now.py)<br>[check_apk.py](file:///c:/Users/acer/Downloads/apps/inai/check_apk.py) | Monitors EAS build processes. Downloads the compiled binary once finished, and transfers it to the server `/var/www/html/downloads/inai.apk` location. |
+
+---
+
+## 6. Remote Server Live Status
+
+A check of the production instance on **103.118.158.92:18755** shows that the services are fully functional:
+
+- **Docker Status:** All containers (`postgres`, `redis`, `api`, `worker`) are healthy and running.
+- **FastAPI Endpoint:** An internal health check request returns `HTTP/1.1 200 OK` with JSON `{"status":"ok","version":"1.0.0"}`.
+- **Nginx Config:** Properly handles SSL, redirects, and proxy forwards requests targeting `/v1/` to the FastAPI backend container listening on port `8080`.
+- **Worker Logs:** Background scan tasks and enrichment tasks execute successfully (average scan task takes `~6.1` seconds; SerpAPI + LinkedIn scraping + Gemini synthesis takes `~13.4` seconds).
+- **APKs:** The compiled native APK (`142MB`) is hosted and available for OTA download at `http://103.118.158.92/downloads/inai.apk`.

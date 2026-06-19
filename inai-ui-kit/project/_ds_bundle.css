@@ -1,0 +1,337 @@
+/* INAI design tokens — ported 1:1 from mobile/src/lib/theme.ts */
+:root {
+  /* Backgrounds */
+  --inai-bg-primary: #0b0b0b;
+  --inai-bg-surface: #1a1a1a;
+  --inai-bg-elevated: #252525;
+  --inai-bg-input: #2a2a2a;
+
+  /* Gold accent (the brand) */
+  --inai-gold: #d4af37;
+  --inai-gold-light: #e8c84d;
+  --inai-gold-dark: #a38728;
+
+  /* Red accent */
+  --inai-red: #8b0000;
+  --inai-red-light: #b22222;
+
+  /* Text */
+  --inai-text-primary: #ffffff;
+  --inai-text-secondary: #cfcfcf;
+  --inai-text-muted: #888888;
+
+  /* Lines & status */
+  --inai-border: #333333;
+  --inai-success: #2ecc71;
+  --inai-warning: #f39c12;
+  --inai-error: #e74c3c;
+
+  /* Spacing scale */
+  --inai-space-xs: 4px;
+  --inai-space-sm: 8px;
+  --inai-space-md: 16px;
+  --inai-space-lg: 24px;
+  --inai-space-xl: 32px;
+  --inai-space-xxl: 48px;
+
+  /* Radii */
+  --inai-radius-sm: 8px;
+  --inai-radius-md: 12px;
+  --inai-radius-lg: 16px;
+  --inai-radius-xl: 24px;
+  --inai-radius-pill: 20px;
+  --inai-radius-full: 9999px;
+
+  /* Typography sizes */
+  --inai-font-display: 32px;
+  --inai-font-h1: 24px;
+  --inai-font-h2: 20px;
+  --inai-font-h3: 17px;
+  --inai-font-body: 15px;
+  --inai-font-body-sm: 13px;
+  --inai-font-caption: 11px;
+
+  --inai-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* INAI component styles. All values reference tokens from tokens.css.
+   Class vocabulary (the styling idiom for this DS):
+     .inai-btn / .inai-chip / .inai-field / .inai-scan / .inai-toast / .inai-logo / .inai-contact-card
+   Modifiers use BEM-ish `--variant`; elements use `__part`. */
+
+/* ---------- GoldButton ---------- */
+.inai-btn {
+  font-family: var(--inai-font-family);
+  min-height: 52px;
+  border-radius: var(--inai-radius-md);
+  padding: 16px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: var(--inai-font-body);
+  font-weight: 700;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+  user-select: none;
+}
+.inai-btn:active { transform: scale(0.97); }
+.inai-btn--full { width: 100%; }
+.inai-btn--primary {
+  background: var(--inai-gold);
+  color: var(--inai-bg-primary);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+}
+.inai-btn--outline {
+  background: transparent;
+  border-color: var(--inai-gold);
+  color: var(--inai-gold);
+  font-weight: 500;
+}
+.inai-btn--destructive {
+  background: transparent;
+  border-color: var(--inai-red);
+  color: var(--inai-red);
+  font-weight: 500;
+}
+.inai-btn--ghost {
+  background: transparent;
+  color: var(--inai-text-secondary);
+  font-size: 14px;
+}
+.inai-btn--disabled, .inai-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.inai-btn__spinner {
+  width: 18px; height: 18px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--inai-radius-full);
+  animation: inai-spin 0.7s linear infinite;
+}
+@keyframes inai-spin { to { transform: rotate(360deg); } }
+
+/* ---------- LabelChip ---------- */
+.inai-chip {
+  font-family: var(--inai-font-family);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--inai-radius-pill);
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  margin: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+  background: color-mix(in srgb, var(--inai-chip-color, var(--inai-gold)) 12%, transparent);
+  border-color: color-mix(in srgb, var(--inai-chip-color, var(--inai-gold)) 40%, transparent);
+  color: var(--inai-chip-color, var(--inai-gold));
+}
+.inai-chip:active { transform: scale(1.08); }
+.inai-chip--sm { padding: 4px 8px; font-size: 10px; }
+.inai-chip--selected {
+  background: var(--inai-chip-color, var(--inai-gold));
+  border-color: var(--inai-chip-color, var(--inai-gold));
+  color: var(--inai-bg-primary);
+}
+
+/* ---------- InputField ---------- */
+.inai-field { font-family: var(--inai-font-family); margin-bottom: 16px; }
+.inai-field__label {
+  display: block;
+  font-size: var(--inai-font-caption);
+  font-weight: 500;
+  color: var(--inai-text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.inai-field__wrap {
+  display: flex;
+  align-items: center;
+  background: var(--inai-bg-input);
+  border-radius: var(--inai-radius-md);
+  border: 1px solid var(--inai-border);
+  padding: 0 16px;
+  transition: border-color 0.12s ease;
+}
+.inai-field__wrap--focused { border-color: var(--inai-gold); }
+.inai-field__wrap--error { border-color: var(--inai-error); }
+.inai-field__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--inai-text-primary);
+  font-size: var(--inai-font-body);
+  font-family: inherit;
+  padding: 14px 0;
+}
+.inai-field__input::placeholder { color: var(--inai-text-muted); }
+.inai-field__eye {
+  display: inline-flex;
+  background: none;
+  border: none;
+  color: var(--inai-text-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+.inai-field__error { color: var(--inai-error); font-size: 12px; margin-top: 4px; }
+.inai-field__hint { color: var(--inai-text-muted); font-size: 12px; margin-top: 4px; }
+
+/* ---------- ScanButton ---------- */
+.inai-scan {
+  font-family: var(--inai-font-family);
+  position: relative;
+  height: 56px;
+  width: 100%;
+  max-width: 360px;
+  background: var(--inai-gold);
+  border: none;
+  border-radius: var(--inai-radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--inai-bg-primary);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+  transition: transform 0.12s ease;
+}
+.inai-scan:active { transform: scale(0.97); }
+.inai-scan__label { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+.inai-scan__shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 300%;
+  background: rgba(255, 255, 255, 0.18);
+  transform: rotate(20deg);
+  animation: inai-shimmer 1.8s linear infinite;
+}
+@keyframes inai-shimmer {
+  0% { transform: translateX(-120px) rotate(20deg); }
+  100% { transform: translateX(420px) rotate(20deg); }
+}
+
+/* ---------- Toast ---------- */
+.inai-toast {
+  font-family: var(--inai-font-family);
+  border-radius: var(--inai-radius-md);
+  padding: 14px;
+  color: var(--inai-bg-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  max-width: 360px;
+}
+.inai-toast--success { background: var(--inai-success); }
+.inai-toast--error { background: var(--inai-error); }
+.inai-toast--info { background: var(--inai-gold); }
+
+/* ---------- InaiLogo ---------- */
+.inai-logo { display: inline-flex; align-items: center; gap: 8px; }
+.inai-logo__mark {
+  font-family: var(--inai-font-family);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--inai-gold);
+  line-height: 1;
+}
+.inai-logo--sm .inai-logo__mark { font-size: 22px; }
+.inai-logo--md .inai-logo__mark { font-size: 34px; }
+.inai-logo--lg .inai-logo__mark { font-size: 52px; }
+.inai-logo__tag {
+  color: var(--inai-text-muted);
+  letter-spacing: 3px;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+/* ---------- ContactCard ---------- */
+.inai-contact-card {
+  font-family: var(--inai-font-family);
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--inai-bg-surface);
+  border-radius: var(--inai-radius-md);
+  padding: 16px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  max-width: 420px;
+  cursor: pointer;
+}
+.inai-contact-card--selected {
+  border-color: var(--inai-gold);
+  background: color-mix(in srgb, var(--inai-gold) 7%, var(--inai-bg-surface));
+}
+.inai-contact-card__accent {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--inai-gold);
+}
+.inai-contact-card__avatar {
+  width: 44px; height: 44px;
+  border-radius: var(--inai-radius-full);
+  background: var(--inai-gold);
+  color: var(--inai-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  margin-left: 8px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+.inai-contact-card__info { flex: 1; min-width: 0; }
+.inai-contact-card__name {
+  color: var(--inai-text-primary);
+  font-size: var(--inai-font-body);
+  font-weight: 600;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inai-contact-card__company {
+  color: var(--inai-text-secondary);
+  font-size: var(--inai-font-body-sm);
+  margin-bottom: 1px;
+}
+.inai-contact-card__title {
+  color: var(--inai-text-muted);
+  font-size: var(--inai-font-caption);
+  margin-bottom: 4px;
+}
+.inai-contact-card__labels { display: flex; flex-wrap: wrap; margin-top: 2px; align-items: center; }
+.inai-contact-card__more { color: var(--inai-text-muted); font-size: 10px; margin-left: 2px; }
+.inai-contact-card__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin-left: 8px;
+}
+.inai-contact-card__date { color: var(--inai-text-muted); font-size: var(--inai-font-caption); }
+.inai-contact-card__checkbox {
+  width: 20px; height: 20px;
+  border-radius: var(--inai-radius-full);
+  border: 1.5px solid var(--inai-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.inai-contact-card__checkbox--selected {
+  background: var(--inai-gold);
+  border-color: var(--inai-gold);
+  color: var(--inai-bg-primary);
+  font-size: 11px;
+  font-weight: 700;
+}

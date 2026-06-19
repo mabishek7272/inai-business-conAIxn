@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(docker --version)",
+      "Bash(git --version)",
+      "Bash(cat)",
+      "Read(//tmp/**)",
+      "Bash(curl -s http://localhost:8080/health)",
+      "PowerShell(\"? Dashboard is live\")",
+      "PowerShell(\"? Dashboard is live with reputation system\")"
+    ]
+  }
+}

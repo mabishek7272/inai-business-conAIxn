@@ -1,0 +1,55 @@
+/* INAI design tokens — ported 1:1 from mobile/src/lib/theme.ts */
+:root {
+  /* Backgrounds */
+  --inai-bg-primary: #0b0b0b;
+  --inai-bg-surface: #1a1a1a;
+  --inai-bg-elevated: #252525;
+  --inai-bg-input: #2a2a2a;
+
+  /* Gold accent (the brand) */
+  --inai-gold: #d4af37;
+  --inai-gold-light: #e8c84d;
+  --inai-gold-dark: #a38728;
+
+  /* Red accent */
+  --inai-red: #8b0000;
+  --inai-red-light: #b22222;
+
+  /* Text */
+  --inai-text-primary: #ffffff;
+  --inai-text-secondary: #cfcfcf;
+  --inai-text-muted: #888888;
+
+  /* Lines & status */
+  --inai-border: #333333;
+  --inai-success: #2ecc71;
+  --inai-warning: #f39c12;
+  --inai-error: #e74c3c;
+
+  /* Spacing scale */
+  --inai-space-xs: 4px;
+  --inai-space-sm: 8px;
+  --inai-space-md: 16px;
+  --inai-space-lg: 24px;
+  --inai-space-xl: 32px;
+  --inai-space-xxl: 48px;
+
+  /* Radii */
+  --inai-radius-sm: 8px;
+  --inai-radius-md: 12px;
+  --inai-radius-lg: 16px;
+  --inai-radius-xl: 24px;
+  --inai-radius-pill: 20px;
+  --inai-radius-full: 9999px;
+
+  /* Typography sizes */
+  --inai-font-display: 32px;
+  --inai-font-h1: 24px;
+  --inai-font-h2: 20px;
+  --inai-font-h3: 17px;
+  --inai-font-body: 15px;
+  --inai-font-body-sm: 13px;
+  --inai-font-caption: 11px;
+
+  --inai-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

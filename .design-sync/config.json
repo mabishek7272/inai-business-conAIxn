@@ -1,0 +1,13 @@
+{
+  "projectId": "121a5d62-8e2a-403d-ad94-fce060f06c28",
+  "pkg": "inai-design-system",
+  "globalName": "InaiDS",
+  "shape": "package",
+  "entry": "./web-ds/dist/index.es.js",
+  "buildCmd": "npm --prefix web-ds run build",
+  "cssEntry": "dist/ds.css",
+  "readmeHeader": ".design-sync/conventions.md",
+  "overrides": {
+    "ContactCard": { "cardMode": "column" }
+  }
+}

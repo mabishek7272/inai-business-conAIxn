@@ -1,0 +1,49 @@
+{
+  "shape": "package",
+  "styleSha": "8256e13ae2634139f25183d2628e746e7ea3b131cc297218a9133fbbf033f949",
+  "renderHashes": {
+    "ContactCard": "9f73e7d1f579560e",
+    "GoldButton": "a75c77c728d24527",
+    "InaiLogo": "cf0b0a1b9983941e",
+    "InputField": "315ef6fbb6bcc56f",
+    "LabelChip": "93fd5b4169d23971",
+    "ScanButton": "3cb6c46b8217d6c3",
+    "Toast": "74b08db0c15539d4"
+  },
+  "sourceKeys": {
+    "ContactCard": "bec6b0275e3ff24d",
+    "GoldButton": "d6e1e42725cd66dd",
+    "InaiLogo": "09bfbea3e98e689f",
+    "InputField": "a3e94b2d87639674",
+    "LabelChip": "bb188d563e7598c1",
+    "ScanButton": "4828e6ecc9e1cbe3",
+    "Toast": "73f8ab40286b2cc4"
+  },
+  "keyRecipe": 7,
+  "scriptsSha": "6bd093d3b53fd39e",
+  "sourceHashes": {
+    "components/general/ContactCard/ContactCard.jsx": "c529ec5f129b",
+    "components/general/ContactCard/ContactCard.d.ts": "fe7afc1b626a",
+    "components/general/ContactCard/ContactCard.prompt.md": "463df97f2f07",
+    "components/general/GoldButton/GoldButton.jsx": "954367655fa9",
+    "components/general/GoldButton/GoldButton.d.ts": "0a28dac6d911",
+    "components/general/GoldButton/GoldButton.prompt.md": "be448f95186e",
+    "components/general/InaiLogo/InaiLogo.jsx": "420196f704eb",
+    "components/general/InaiLogo/InaiLogo.d.ts": "a4fe337721a9",
+    "components/general/InaiLogo/InaiLogo.prompt.md": "cc5219cd5403",
+    "components/general/InputField/InputField.jsx": "ab96153054d7",
+    "components/general/InputField/InputField.d.ts": "a4760d3b6291",
+    "components/general/InputField/InputField.prompt.md": "40345147acd5",
+    "components/general/LabelChip/LabelChip.jsx": "5c57da6559f2",
+    "components/general/LabelChip/LabelChip.d.ts": "67465c7919d9",
+    "components/general/LabelChip/LabelChip.prompt.md": "853df594b071",
+    "components/general/ScanButton/ScanButton.jsx": "432fe70a8f94",
+    "components/general/ScanButton/ScanButton.d.ts": "cd5441a137c0",
+    "components/general/ScanButton/ScanButton.prompt.md": "2429e9382f63",
+    "components/general/Toast/Toast.jsx": "32005fea0b19",
+    "components/general/Toast/Toast.d.ts": "657ea66f430e",
+    "components/general/Toast/Toast.prompt.md": "9e03ab56d810"
+  },
+  "auxSha": "2f2ba3382ca5999c",
+  "bundleSha12": "9fddba0d9904"
+}

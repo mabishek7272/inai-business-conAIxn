@@ -1,0 +1,59 @@
+╔════════════════════════════════════════════════════════════╗
+║         INAI PRODUCTION DEPLOYMENT STATUS (2026-06-19)     ║
+╚════════════════════════════════════════════════════════════╝
+
+✅ LOCAL DEVELOPMENT (http://localhost:8080) - FULLY OPERATIONAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Features Deployed & Tested:
+  ✓ Credit System (5 & 10 credit scans)
+  ✓ Subscription Management (Starter/Pro/Max plans)
+  ✓ Monthly Credit Reset (background tasks)
+  ✓ Low-Credit Alerts (real-time notifications)
+  ✓ Reputation & Risk Intelligence (verified sources only)
+  ✓ Admin Control Panels
+  ✓ Analytics & Reporting
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📦 PRODUCTION SERVER (103.118.158.92) - PARTIAL UPDATE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Files Transferred via SSH:
+  ✓ backend/app/models/subscription.py (4.4 KB)
+  ✓ backend/app/models/reputation.py (13.1 KB)
+
+Files Still Needed:
+  ⏳ backend/app/api/routes/credits.py (17.4 KB)
+  ⏳ backend/app/api/routes/subscriptions.py (11.8 KB)
+  ⏳ backend/app/api/routes/reputation.py (13.1 KB)
+  ⏳ backend/app/tasks/credit_tasks.py (5.5 KB)
+  ⏳ backend/app/main.py (UPDATED - add imports)
+  ⏳ backend/app/models/user.py (UPDATED - add relationships)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DEPLOYMENT OPTIONS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Option 1: Git Sync (Recommended)
+  • Initialize git repo on server
+  • Push local changes to GitHub
+  • Pull on server and rebuild
+
+Option 2: Direct SSH Copy (Fastest)
+  • Use SCP or SFTP to transfer remaining files
+  • Update main.py and user.py imports
+  • Rebuild Docker containers
+
+Option 3: Docker Registry
+  • Build image locally: docker build -t inai:latest .
+  • Push to registry (Docker Hub/GitHub Packages)
+  • Pull and run on server
+
+Option 4: Manual Copy (Tedious but works)
+  • Copy each file content via SSH
+  • Update imports manually
+  • Test and restart
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

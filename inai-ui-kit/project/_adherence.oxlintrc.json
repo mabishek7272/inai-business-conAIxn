@@ -1,0 +1,201 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/general/ContactCard/**",
+              "components/general/GoldButton/**",
+              "components/general/InaiLogo/**",
+              "components/general/InputField/**",
+              "components/general/LabelChip/**",
+              "components/general/ScanButton/**",
+              "components/general/Toast/**",
+              "inai-motion.js"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ContactCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:contact|onPress|selectable|selected|onSelect|key|ref|className|style|children)$/]",
+        "message": "<ContactCard> doesn't accept that prop. Declared props: contact, onPress, selectable, selected, onSelect."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GoldButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|onPress|loading|disabled|variant|fullWidth|key|ref|className|style|children)$/]",
+        "message": "<GoldButton> doesn't accept that prop. Declared props: label, onPress, loading, disabled, variant, fullWidth."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GoldButton'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|outline|destructive|ghost)$/]",
+        "message": "<GoldButton> variant must be one of 'primary' | 'outline' | 'destructive' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InaiLogo'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|showTagline|key|ref|className|style|children)$/]",
+        "message": "<InaiLogo> doesn't accept that prop. Declared props: size, showTagline."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InaiLogo'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<InaiLogo> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InputField'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|error|hint|isPassword|placeholder|value|onChangeText|key|ref|className|style|children)$/]",
+        "message": "<InputField> doesn't accept that prop. Declared props: label, error, hint, isPassword, placeholder, value, onChangeText."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LabelChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|selected|onPress|colour|size|key|ref|className|style|children)$/]",
+        "message": "<LabelChip> doesn't accept that prop. Declared props: label, selected, onPress, colour, size."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='LabelChip'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md)$/]",
+        "message": "<LabelChip> size must be one of 'sm' | 'md'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ScanButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:onPress|fullWidth|label|key|ref|className|style|children)$/]",
+        "message": "<ScanButton> doesn't accept that prop. Declared props: onPress, fullWidth, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toast'] > JSXAttribute > JSXIdentifier[name!=/^(?:message|type|key|ref|className|style|children)$/]",
+        "message": "<Toast> doesn't accept that prop. Declared props: message, type."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Toast'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:success|error|info)$/]",
+        "message": "<Toast> type must be one of 'success' | 'error' | 'info'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "ContactCard": {
+        "replaces": []
+      },
+      "GoldButton": {
+        "replaces": []
+      },
+      "InaiLogo": {
+        "replaces": []
+      },
+      "InputField": {
+        "replaces": []
+      },
+      "LabelChip": {
+        "replaces": []
+      },
+      "ScanButton": {
+        "replaces": []
+      },
+      "Toast": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--inai-bg-elevated",
+      "--inai-bg-input",
+      "--inai-bg-primary",
+      "--inai-bg-surface",
+      "--inai-border",
+      "--inai-error",
+      "--inai-font-body",
+      "--inai-font-body-sm",
+      "--inai-font-caption",
+      "--inai-font-display",
+      "--inai-font-family",
+      "--inai-font-h1",
+      "--inai-font-h2",
+      "--inai-font-h3",
+      "--inai-gold",
+      "--inai-gold-dark",
+      "--inai-gold-light",
+      "--inai-radius-full",
+      "--inai-radius-lg",
+      "--inai-radius-md",
+      "--inai-radius-pill",
+      "--inai-radius-sm",
+      "--inai-radius-xl",
+      "--inai-red",
+      "--inai-red-light",
+      "--inai-space-lg",
+      "--inai-space-md",
+      "--inai-space-sm",
+      "--inai-space-xl",
+      "--inai-space-xs",
+      "--inai-space-xxl",
+      "--inai-success",
+      "--inai-text-muted",
+      "--inai-text-primary",
+      "--inai-text-secondary",
+      "--inai-warning"
+    ],
+    "tokenKinds": {
+      "--inai-bg-primary": "color",
+      "--inai-bg-surface": "color",
+      "--inai-bg-elevated": "color",
+      "--inai-bg-input": "color",
+      "--inai-gold": "color",
+      "--inai-gold-light": "color",
+      "--inai-gold-dark": "color",
+      "--inai-red": "color",
+      "--inai-red-light": "color",
+      "--inai-text-primary": "font",
+      "--inai-text-secondary": "font",
+      "--inai-text-muted": "font",
+      "--inai-border": "color",
+      "--inai-success": "color",
+      "--inai-warning": "color",
+      "--inai-error": "color",
+      "--inai-space-xs": "spacing",
+      "--inai-space-sm": "spacing",
+      "--inai-space-md": "spacing",
+      "--inai-space-lg": "spacing",
+      "--inai-space-xl": "spacing",
+      "--inai-space-xxl": "spacing",
+      "--inai-radius-sm": "radius",
+      "--inai-radius-md": "radius",
+      "--inai-radius-lg": "radius",
+      "--inai-radius-xl": "radius",
+      "--inai-radius-pill": "radius",
+      "--inai-radius-full": "radius",
+      "--inai-font-display": "font",
+      "--inai-font-h1": "font",
+      "--inai-font-h2": "font",
+      "--inai-font-h3": "font",
+      "--inai-font-body": "font",
+      "--inai-font-body-sm": "font",
+      "--inai-font-caption": "font",
+      "--inai-font-family": "font"
+    },
+    "fontFamilies": []
+  }
+}

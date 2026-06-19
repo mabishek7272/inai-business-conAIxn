@@ -1,0 +1,4 @@
+/* INAI design system stylesheet — the single import a consumer needs.
+   Pulls in tokens (CSS variables) and all component styles. */
+@import "./tokens.css";
+@import "./components.css";

@@ -1,0 +1,39 @@
+{
+  "name": "inai-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INAI design system — web React port of the INAI mobile UI (dark + gold).",
+  "type": "module",
+  "module": "./dist/index.es.js",
+  "main": "./dist/index.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build:js": "esbuild src/index.ts --bundle --format=esm --jsx=automatic --outfile=dist/index.es.js --external:react --external:react-dom --external:react/jsx-runtime",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build:css": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.writeFileSync('dist/ds.css',fs.readFileSync('src/tokens.css','utf8')+'\\n'+fs.readFileSync('src/components.css','utf8'))\"",
+    "build": "npm run build:js && npm run build:types && npm run build:css"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "lucide-react": "^0.460.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.24.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}

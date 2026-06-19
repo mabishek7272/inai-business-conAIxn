@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+uploads/
+backend/uploads/
+
+# design-sync (staged scripts, build output, machine state)
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules
+web-ds/node_modules/
+web-ds/dist/

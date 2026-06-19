@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(\"� Opening dashboard with new premium login page at http://localhost:8080/dashboard\")",
+      "Bash(xargs grep -l \"hash_password\\\\|pwd_context\\\\|bcrypt\")",
+      "Bash(python3)",
+      "Bash(docker exec *)",
+      "PowerShell(\"� Dashboard opened - refresh your browser to see the light theme\")",
+      "PowerShell(\"� Dashboard with animated dolphin logo is ready!\")",
+      "PowerShell(\"� New light theme dashboard is LIVE!\")",
+      "PowerShell(\"� Clean dashboard with real data is ready!\")",
+      "Bash(sshpass -p \"ROcTF7MyFxXAFF\" ssh -p 18755 -o StrictHostKeyChecking=no ubuntu@103.118.158.92 \"cd /root/inai && pwd && ls -la\")",
+      "Bash(apt-get update *)",
+      "Bash(apt-get install *)",
+      "PowerShell(ssh -p 18755 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ubuntu@103.118.158.92 \"cd /root/inai 2>/dev/null || cd /home/ubuntu/inai 2>/dev/null || pwd && echo '---' && ls -la\" 2>&1)",
+      "PowerShell(head -20)",
+      "PowerShell(ssh -p 18755 ubuntu@103.118.158.92 \"pwd && echo 'Checking inai directory:' && ls -la /root/inai/ 2>/dev/null || echo 'Not in /root/inai, checking /home/ubuntu/inai' && ls -la /home/ubuntu/inai/ 2>/dev/null\" 2>&1)",
+      "PowerShell(ssh -p 18755 ubuntu@103.118.158.92 \"ls -la /home/ubuntu/inai/backend/app/models/ | grep -E 'subscription|reputation'\")",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(git add *)"
+    ]
+  }
+}
