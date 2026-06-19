@@ -1,0 +1,190 @@
+╔════════════════════════════════════════════════════════════════╗
+║       PRODUCTION DEPLOYMENT - COMPLETE GUIDE                   ║
+║              GitHub → Production Server                        ║
+╚════════════════════════════════════════════════════════════════╝
+
+✅ CODE PUSHED TO GITHUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Repository: https://github.com/mabishek7272/inai-business-conAIxn
+Branch: main
+Latest commit: Add Credit System, Subscriptions, and Reputation Intelligence
+
+📦 NEW FEATURES IN THIS UPDATE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ Credit System
+  • Free card scanning (OCR extraction)
+  • Basic scan: 5 credits
+  • Advanced AI scan: 10 credits
+  • Credit validation before scans
+
+💳 Subscription Plans
+  • Starter: 100 credits/month
+  • Pro: 300 credits/month
+  • Max: 1000 credits/month
+  • Auto-renewal with monthly reset
+
+⚠️ Smart Alerts
+  • Low-credit notifications (<10 credits)
+  • Renewal date warnings (≤3 days)
+  • No-credit critical alerts
+  • Real-time API endpoints
+
+📊 Reputation & Risk Intelligence
+  • Verified evidence-only scoring (0-100)
+  • Risk categories: Legal, Financial, Governance, Fraud
+  • Investor flags: Green (safe), Yellow (caution), Red (review)
+  • Sentiment analysis from credible sources
+  • Admin rule configuration
+
+🎛️ Admin Controls
+  • Plan management (create/edit/delete)
+  • User credit adjustments
+  • Reputation source management
+  • Risk rule configuration
+  • Comprehensive analytics
+
+📈 Analytics Dashboard
+  • Credit consumption tracking
+  • Scan statistics (basic vs advanced)
+  • User subscription distribution
+  • Risk assessment reports
+  • Monthly reset logs
+
+🚀 DEPLOYMENT STEPS (5 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣ SSH INTO PRODUCTION SERVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ssh -p 18755 ubuntu@103.118.158.92
+
+  Password: ROcTF7MyFxXAFF
+
+
+2️⃣ PULL LATEST CODE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  cd /home/ubuntu/inai
+
+  # If git repo already exists:
+  git pull origin main
+
+  # If first time, initialize repo:
+  git init
+  git remote add origin https://github.com/mabishek7272/inai-business-conAIxn.git
+  git pull origin main
+
+
+3️⃣ REBUILD DOCKER CONTAINERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  # Stop running containers
+  docker-compose down
+
+  # Rebuild with new code
+  docker-compose build --no-cache
+
+  # Start fresh containers
+  docker-compose up -d
+
+  # Wait 10-15 seconds for database initialization
+
+
+4️⃣ VERIFY DEPLOYMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  # Check API health
+  curl http://localhost:8080/health
+
+  # Expected response:
+  {"status":"ok","version":"1.0.0"}
+
+  # Check logs for errors
+  docker-compose logs -f api
+
+
+5️⃣ ACCESS DASHBOARD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🌐 URL: http://103.118.158.92:8080/dashboard
+
+  📧 Email: ak@nuralx.com
+  🔐 Password: 123456
+
+
+⚠️ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+If you get "Docker permission denied":
+  sudo usermod -aG docker ubuntu
+  newgrp docker
+  docker-compose ps
+
+If database migrations fail:
+  docker-compose logs api | tail -50
+  # Wait for "All databases are now ready" message
+  docker-compose restart api
+
+If git clone fails:
+  rm -rf /home/ubuntu/inai/.git
+  git init
+  git remote add origin https://github.com/mabishek7272/inai-business-conAIxn.git
+  git pull origin main
+
+
+📞 API ENDPOINTS TO TEST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Credit System:
+  POST /v1/scan/card               - Free scan (no credits)
+  POST /v1/scan/enrich/{scan_id}   - Paid enrichment (5 or 10 credits)
+  GET  /v1/user/credits            - View credit balance
+  GET  /v1/user/alerts             - Check low-credit alerts
+  GET  /v1/user/scans              - View scan history
+
+Subscriptions:
+  GET  /v1/subscriptions/plans     - View all plans
+  GET  /v1/subscriptions/current   - View current subscription
+  POST /v1/subscriptions/upgrade/{plan_id} - Upgrade plan
+  POST /v1/subscriptions/renew     - Manual renewal
+
+Reputation & Risk:
+  GET  /v1/reputation/contact/{contact_id}  - Get reputation score
+  POST /v1/reputation/scan/{contact_id}     - Scan reputation
+  GET  /v1/reputation/sentiment/{contact_id} - Get sentiment
+
+Admin:
+  GET  /v1/admin/credits/config
+  PUT  /v1/admin/credits/config
+  PUT  /v1/admin/users/{user_id}/credits
+  GET  /v1/admin/analytics/credits
+  POST /v1/admin/tasks/reset-credits
+  GET  /v1/reputation/admin/sources
+  POST /v1/reputation/admin/risk-rules
+
+
+🎯 DEPLOYMENT COMPLETE WHEN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ docker-compose ps shows all containers "Up"
+✓ curl http://localhost:8080/health returns 200
+✓ Dashboard loads at http://103.118.158.92:8080/dashboard
+✓ Login succeeds with ak@nuralx.com / 123456
+✓ Credit/subscription endpoints respond
+✓ Reputation endpoints respond
+
+Time to deployment: ~5 minutes
+Downtime: ~2 minutes (during rebuild)
+
+═══════════════════════════════════════════════════════════════
+Done! Your INAI app is fully updated with:
+- Complete credit system
+- Subscription management
+- Reputation & risk intelligence
+- Admin controls
+- Real-time alerts
+
+All code is on GitHub and ready to deploy!
+═══════════════════════════════════════════════════════════════

@@ -18,7 +18,8 @@
       "PowerShell(ssh -p 18755 ubuntu@103.118.158.92 \"ls -la /home/ubuntu/inai/backend/app/models/ | grep -E 'subscription|reputation'\")",
       "Bash(git init *)",
       "Bash(git config *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git remote *)"
     ]
   }
 }
