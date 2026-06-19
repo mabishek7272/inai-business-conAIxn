@@ -2,7 +2,7 @@
 
 ## Your Expo Account
 - Email: `amgi.cloud1@gmail.com`
-- Password: `1925@Abi` (keep this secure!)
+- Password: `190125@Abi` (keep this secure!)
 
 ## Build APK - Easy Steps
 
@@ -17,16 +17,16 @@ eas login
 ```
 When prompted:
 - Email: `amgi.cloud1@gmail.com`
-- Password: `1925@Abi`
+- Password: `190125@Abi`
 
 ### Step 3: Navigate to Mobile App
 ```bash
-cd path/to/mobile_app
+cd mobile_app
 ```
 
 ### Step 4: Build APK (Cloud Build - No Android SDK Needed)
 ```bash
-eas build --platform android --type apk
+eas build --platform android --profile preview
 ```
 
 **The build will start in the cloud!** ☁️
@@ -82,7 +82,7 @@ https://expo.dev/builds
 
 **Build Status Page:**
 ```
-https://expo.dev/accounts/amgi.cloud1/projects/inai-app/builds
+https://expo.dev/accounts/amgi.cloud/projects/inai-app/builds
 ```
 
 ---
@@ -109,7 +109,7 @@ https://expo.dev/accounts/amgi.cloud1/projects/inai-app/builds
 
 - [ ] Installed EAS CLI
 - [ ] Logged into Expo account
-- [ ] Ran `eas build --platform android --type apk`
+- [ ] Ran `eas build --platform android --profile preview`
 - [ ] Build completed (check email)
 - [ ] Downloaded APK from Expo dashboard
 - [ ] Installed on Android device
@@ -141,12 +141,12 @@ https://expo.dev/accounts/amgi.cloud1/projects/inai-app/builds
 # Clear cache and rebuild
 rm -rf node_modules
 npm install
-eas build --platform android --type apk
+eas build --platform android --profile preview
 ```
 
 ### Can't login to Expo
 - Verify email: `amgi.cloud1@gmail.com`
-- Verify password: `1925@Abi`
+- Verify password: `190125@Abi`
 - Reset password: https://expo.dev/password-reset
 
 ### APK won't install
